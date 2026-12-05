@@ -1,10 +1,13 @@
 extends "on_ground.gd"
 
+func _init() -> void :
+	current_state_blend_position = &"parameters/Live/Idle/blend_position"
+
 func enter() -> void:
+	print("idle!")
 	player_motor.stop_horization()
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("idle" + suffix)
+	refresh_animation()
+	live_statemachine_playback.travel("Idle")
 
 func update(_delta: float) -> void:
 	var input_direction: Vector2 = get_input_direction()

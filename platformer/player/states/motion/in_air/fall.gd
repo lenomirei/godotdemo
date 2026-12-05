@@ -1,11 +1,13 @@
 extends "res://player/states/motion/in_air/in_air.gd"
 
 var last_yvelocity
-func enter() -> void:
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("fall" + suffix)
 
+func _ready() -> void:
+	current_state_blend_position = &"parameters/Live/Fall/blend_position"
+
+func enter() -> void:
+	refresh_animation()
+	live_statemachine_playback.travel("Fall")
 
 func update(_delta: float) -> void:
 	if get_on_floor():

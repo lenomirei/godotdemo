@@ -5,6 +5,10 @@ const CROUCH_SPEED = 150.0
 
 @onready var player_motor: PlayerMotor = owner.get_node(^"PlayerMotor")
 @onready var animation_player: AnimationPlayer = owner.get_node(^"AnimationPlayer")
+@onready var animation_tree: AnimationTree = owner.get_node(^"AnimationTree")
+@onready var live_statemachine_playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/Live/playback"]
+@onready var root_statemachine_playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
+var current_state_blend_position: String
 
 func handle_input(_input_event: InputEvent) -> void:
 	if _input_event.is_action_pressed("climbup") || _input_event.is_action_pressed("climbdown"):
@@ -76,10 +80,6 @@ func try_climb() -> void:
 		finished.emit(PLAYER_STATE.LADDERING)
 
 func refresh_animation() -> void:
-	var animation_player: AnimationPlayer = animation_player
 	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	var animation_name = PLAYER_STATE[name.to_upper()] + suffix;
-	print("switch to " + animation_name)
-	if animation_player.has_animation(animation_name):
-		animation_player.play(animation_name)
+	var blend_position: int = 1 if weapon_state == WeaponState.DRAWN else -1
+	animation_tree.set(current_state_blend_position, blend_position)

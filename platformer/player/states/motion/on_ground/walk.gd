@@ -1,9 +1,11 @@
 extends "res://player/states/motion/on_ground/on_ground.gd"
 
+func _init() -> void:
+	current_state_blend_position = &"parameters/Live/Walk/blend_position"
+
 func enter():
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("walk" + suffix)
+	refresh_animation()
+	live_statemachine_playback.travel("Walk")
 	var input_direction := get_input_direction()
 	update_look_direction(get_facing_left())
 	

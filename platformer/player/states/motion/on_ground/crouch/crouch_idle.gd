@@ -1,9 +1,16 @@
 extends "res://player/states/motion/on_ground/crouch/crouch.gd"
 
+func _ready() -> void:
+	current_state_blend_position = &"parameters/Live/Crouch/blend_position"
+	live_statemachine_playback.state_started.connect(_state_started, CONNECT_DEFERRED)
+
+func _state_started(state_name: String) -> void:
+	if state_name == &"CrouchIdle":
+		finished.emit(PLAYER_STATE.CROUCHIDLE)
+
 func enter() -> void:
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("crouch_idle" + suffix)
+	refresh_animation()
+	live_statemachine_playback.travel("CrouchIdle")
 
 func update(_delta: float) -> void:
 	var input_direction: Vector2 = get_input_direction()

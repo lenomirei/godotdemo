@@ -53,3 +53,9 @@ func handle_command(command: PlayerState.PlayerStateMachineCommand) -> void:
 			current_state.finished.emit(PLAYER_STATE.HIT)
 		PlayerState.PlayerStateMachineCommand.DIE:	
 			current_state.finished.emit(PLAYER_STATE.DIE)
+			
+func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
+	if not _active:
+		return
+	
+	current_state._on_animation_finished(anim_name)

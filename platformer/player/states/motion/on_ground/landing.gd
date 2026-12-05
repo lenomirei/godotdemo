@@ -1,10 +1,12 @@
 extends "res://player/states/motion/on_ground/on_ground.gd"
 
+func _ready() -> void:
+	current_state_blend_position =  &"parameters/Live/Landing/blend_position"
+
 func enter() -> void:
 	player_motor.stop_horization()
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("landing" + suffix)
+	refresh_animation()
+	live_statemachine_playback.travel("Landing")
 	
 func handle_input(_input_event: InputEvent) -> void:
 	if _input_event.is_action_pressed("rolling"):

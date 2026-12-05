@@ -33,7 +33,7 @@ func change_weapon_state():
 		owner.weapon_state = WeaponState.DRAWN
 	else:
 		owner.weapon_state = WeaponState.HOLSTERED
-		
+	
 	refresh_animation()
 	
 func refresh_animation() -> void:

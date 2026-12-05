@@ -1,9 +1,11 @@
 extends "res://player/states/motion/on_ground/crouch/crouch.gd"
 
+func _init() -> void:
+	current_state_blend_position = &"parameters/Live/CrouchIn/blend_position"
+
 func enter() -> void:
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("crouch_in" + suffix)
+	refresh_animation()
+	live_statemachine_playback.travel("CrouchIn")
 
 func _on_animation_finished(_anim_name: String) -> void:
 	finished.emit(PLAYER_STATE.CROUCHIDLE)

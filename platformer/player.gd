@@ -16,7 +16,8 @@ var facing_left = false
 var was_on_floor = false
 #var state: State = State.IDLE
 var action_lock = false
-var attack_combo = 0
+var attack_combo = 1
+var handle_pre_attack: bool = false
 
 signal player_died
 	
