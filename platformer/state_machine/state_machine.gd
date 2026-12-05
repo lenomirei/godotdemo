@@ -62,9 +62,3 @@ func _physics_process(delta: float) -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	current_state.handle_input(event)
-
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if not _active:
-		return
-	
-	current_state._on_animation_finished(anim_name)

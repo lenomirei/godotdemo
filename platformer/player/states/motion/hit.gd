@@ -1,10 +1,12 @@
 extends "res://player/states/motion/motion.gd"
 
+func _init() -> void:
+	current_state_blend_position = &"parameters/Live/Hit/blend_position"
+
 func enter() -> void:
 	player_motor.stop_horization()
-	var weapon_state = get_weapon_state()
-	var suffix = "_weapon" if weapon_state == WeaponState.DRAWN else ""
-	animation_player.play("hit" + suffix)
+	refresh_animation()
+	live_statemachine_playback.travel("Hit")
 
 func update(_delta: float) -> void:
 	pass

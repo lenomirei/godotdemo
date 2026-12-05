@@ -43,3 +43,10 @@ func handle_command(command: MonsterState.MonsterStateMachineCommand) -> void:
 		MonsterState.MonsterStateMachineCommand.CHASE:
 			# direction
 			current_state.finished.emit(MONSTER_STATE.CHASE)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if not _active:
+		return
+	
+	current_state._on_animation_finished(anim_name)
