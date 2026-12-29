@@ -35,6 +35,8 @@ func _on_attack_hit_box_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body as Player
 		body.on_hit(1)
+		var hit_box: CollisionShape2D = $"Direction/AttackHitBox/CollisionShape2D"
+		hit_box.set_deferred("disabled", true)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

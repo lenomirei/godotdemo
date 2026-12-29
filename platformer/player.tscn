@@ -2073,7 +2073,7 @@ states/Start/position = Vector2(109, 56)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_ibah8")
 states/Walk/position = Vector2(511, 230)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ibah8"), "Idle", "AttackStateMachine", SubResource("AnimationNodeStateMachineTransition_3iwfv"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_qwsg1"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_vl8ci"), "AttackStateMachine", "Idle", SubResource("AnimationNodeStateMachineTransition_fddr8"), "Idle", "CrouchIn", SubResource("AnimationNodeStateMachineTransition_v2t6f"), "CrouchIn", "CrouchIdle", SubResource("AnimationNodeStateMachineTransition_l3lcn"), "CrouchIdle", "CrouchWalk", SubResource("AnimationNodeStateMachineTransition_xry5e"), "Hit", "Idle", SubResource("AnimationNodeStateMachineTransition_bfour"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_ieltc"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_xg1a7"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_yem3p"), "Fall", "Landing", SubResource("AnimationNodeStateMachineTransition_h6w8y"), "Landing", "Idle", SubResource("AnimationNodeStateMachineTransition_86rna"), "Jump", "Walk", SubResource("AnimationNodeStateMachineTransition_mgmjd")]
-graph_offset = Vector2(-36, 34)
+graph_offset = Vector2(-28, -85)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1xqrm"]
 advance_mode = 2
@@ -2183,6 +2183,7 @@ offset = Vector2(200, -50)
 zoom = Vector2(1.5, 1.5)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1740306749]
+callback_mode_discrete = 1
 tree_root = SubResource("AnimationNodeStateMachine_ibah8")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")

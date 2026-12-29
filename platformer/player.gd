@@ -32,6 +32,8 @@ func on_hit(damage: int) -> void:
 func _on_attack_hit_box_body_entered(body: Node2D) -> void:
 	var monster: Monster = body as Monster
 	monster.hit(physics_attack_damage);
+	var weapon: CollisionShape2D = $"Weapon/AttackHitBox/CollisionShape2D"
+	weapon.set_deferred("disabled", true)
 	
 func handle_die_callback() -> void:
 	player_died.emit()
