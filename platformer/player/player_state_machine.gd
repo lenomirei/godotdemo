@@ -2,6 +2,7 @@ extends "res://state_machine/state_machine.gd"
 
 var PLAYER_STATE: Dictionary = preload("res://player/player_state.gd").PLAYER_STATE
 
+@onready var player_motor: PlayerMotor = owner.get_node(^"PlayerMotor")
 @onready var idle: Node = $Idle
 @onready var walk: Node = $Walk
 @onready var jump: Node = $Jump
@@ -45,6 +46,8 @@ func _change_state(next_state_name: StringName) -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	if current_state != null and current_state.uses_gravity():
+		player_motor.apply_gravity(delta)
 	owner.move_and_slide() # This could also be delegated to each state.
 
 func handle_command(command: PlayerState.PlayerStateMachineCommand) -> void:

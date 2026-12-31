@@ -2,6 +2,9 @@ extends "res://player/states/motion/motion.gd"
 
 const LADDER_SPEED = 100.0
 
+func uses_gravity() -> bool:
+	return false
+
 func is_ladder_at_world_position(world_position: Vector2) -> bool:
 	var tilemap: TileMapLayer = owner.get_parent().get_node(^"Level/TileMapLayer")
 	var cell := tilemap.local_to_map(tilemap.to_local(world_position))

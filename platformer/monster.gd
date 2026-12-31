@@ -20,7 +20,7 @@ func hit(damage: int) -> void:
 	show_timer.start()
 	
 	if hp_bar.value <= 0:
-		$"CollisionShape2D".set_deferred("disabled", true)
+		$"BodyShape2D".set_deferred("disabled", true)
 		$"PlayerDetectArea".set_deferred("enabled", false)
 		get_node(^"StateMachine").handle_command(MonsterState.MonsterStateMachineCommand.DIE)
 	else:
@@ -35,7 +35,7 @@ func _on_attack_hit_box_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body as Player
 		body.on_hit(1)
-		var hit_box: CollisionShape2D = $"Direction/AttackHitBox/CollisionShape2D"
+		var hit_box: CollisionShape2D = $"Direction/AttackHitBox/HitShape2D"
 		hit_box.set_deferred("disabled", true)
 
 
