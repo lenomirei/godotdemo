@@ -42,6 +42,7 @@
 [ext_resource type="Script" uid="uid://cocy5p0yxi3sn" path="res://player/states/motion/hit.gd" id="40_331ug"]
 [ext_resource type="Script" uid="uid://k6wv3cu1yclr" path="res://player/states/motion/die.gd" id="41_ny14h"]
 [ext_resource type="Script" uid="uid://cvv5sii44afpx" path="res://player_motor.gd" id="42_ibah8"]
+[ext_resource type="Script" uid="uid://cb2ae0w33xij0" path="res://attack_hit_box.gd" id="43_hitbox"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_186t8"]
 radius = 14.0
@@ -278,6 +279,20 @@ tracks/8/keys = {
 "update": 1,
 "values": [1.3089969389957472, 1.8605209826259557]
 }
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Weapon/AttackHitBox")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"begin_attack"
+}]
+}
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ek41f"]
 radius = 5.0
@@ -394,6 +409,20 @@ tracks/8/keys = {
 "update": 1,
 "values": [false, true]
 }
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Weapon/AttackHitBox")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"begin_attack"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_606se"]
 resource_name = "attack1"
@@ -494,6 +523,20 @@ tracks/7/keys = {
 "update": 1,
 "values": [5.0]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Weapon/AttackHitBox")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"begin_attack"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_u1c27"]
 resource_name = "attack1"
@@ -593,6 +636,20 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [15.0]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Weapon/AttackHitBox")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"begin_attack"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_2wuci"]
@@ -1831,18 +1888,12 @@ advance_expression = "attack_combo==1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ajfva"]
 switch_mode = 2
-advance_mode = 2
-advance_expression = "handle_pre_attack==true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ef02"]
 switch_mode = 2
-advance_mode = 2
-advance_expression = "handle_pre_attack==true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pfmca"]
 switch_mode = 2
-advance_mode = 2
-advance_expression = "handle_pre_attack==true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_76oay"]
 switch_mode = 2
@@ -1863,17 +1914,14 @@ advance_expression = "attack_combo==4"
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ob4mi"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "handle_pre_attack==false"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ax26h"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "handle_pre_attack==false"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kh4g0"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "handle_pre_attack==false"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_b4uyv"]
 states/End/position = Vector2(530, 345)
@@ -1886,7 +1934,7 @@ states/attack3/position = Vector2(344, 244)
 states/attack4/node = SubResource("AnimationNodeAnimation_ieltc")
 states/attack4/position = Vector2(324, 330)
 transitions = ["Start", "attack1", SubResource("AnimationNodeStateMachineTransition_oybyf"), "attack1", "attack2", SubResource("AnimationNodeStateMachineTransition_ajfva"), "attack2", "attack3", SubResource("AnimationNodeStateMachineTransition_5ef02"), "attack3", "attack4", SubResource("AnimationNodeStateMachineTransition_pfmca"), "attack4", "End", SubResource("AnimationNodeStateMachineTransition_76oay"), "Start", "attack2", SubResource("AnimationNodeStateMachineTransition_b4uyv"), "Start", "attack3", SubResource("AnimationNodeStateMachineTransition_tw8ou"), "Start", "attack4", SubResource("AnimationNodeStateMachineTransition_ygbnx"), "attack1", "End", SubResource("AnimationNodeStateMachineTransition_ob4mi"), "attack2", "End", SubResource("AnimationNodeStateMachineTransition_ax26h"), "attack3", "End", SubResource("AnimationNodeStateMachineTransition_kh4g0")]
-graph_offset = Vector2(40, 31)
+graph_offset = Vector2(-51, 43)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b4uyv"]
 animation = &"crouch_idle"
@@ -2073,7 +2121,7 @@ states/Start/position = Vector2(109, 56)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_ibah8")
 states/Walk/position = Vector2(511, 230)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ibah8"), "Idle", "AttackStateMachine", SubResource("AnimationNodeStateMachineTransition_3iwfv"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_qwsg1"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_vl8ci"), "AttackStateMachine", "Idle", SubResource("AnimationNodeStateMachineTransition_fddr8"), "Idle", "CrouchIn", SubResource("AnimationNodeStateMachineTransition_v2t6f"), "CrouchIn", "CrouchIdle", SubResource("AnimationNodeStateMachineTransition_l3lcn"), "CrouchIdle", "CrouchWalk", SubResource("AnimationNodeStateMachineTransition_xry5e"), "Hit", "Idle", SubResource("AnimationNodeStateMachineTransition_bfour"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_ieltc"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_xg1a7"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_yem3p"), "Fall", "Landing", SubResource("AnimationNodeStateMachineTransition_h6w8y"), "Landing", "Idle", SubResource("AnimationNodeStateMachineTransition_86rna"), "Jump", "Walk", SubResource("AnimationNodeStateMachineTransition_mgmjd")]
-graph_offset = Vector2(-28, -85)
+graph_offset = Vector2(17, -61)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1xqrm"]
 advance_mode = 2
@@ -2172,6 +2220,8 @@ hit_from_inside = true
 [node name="AttackHitBox" type="Area2D" parent="Weapon" unique_id=878407183]
 collision_layer = 512
 collision_mask = 2
+script = ExtResource("43_hitbox")
+damage = 20
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Weapon/AttackHitBox" unique_id=857763645]
@@ -2183,7 +2233,6 @@ offset = Vector2(200, -50)
 zoom = Vector2(1.5, 1.5)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1740306749]
-callback_mode_discrete = 1
 tree_root = SubResource("AnimationNodeStateMachine_ibah8")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
@@ -2201,5 +2250,4 @@ parameters/Live/Walk/blend_position = 0.0
 
 [connection signal="timeout" from="AttackComboTimer" to="." method="_on_attack_combo_timer_timeout"]
 [connection signal="timeout" from="StateMachine/Attack/AttackComboTimer" to="StateMachine/Attack" method="_on_attack_combo_timer_timeout"]
-[connection signal="body_entered" from="Weapon/AttackHitBox" to="." method="_on_attack_hit_box_body_entered"]
 [connection signal="animation_finished" from="AnimationTree" to="StateMachine" method="_on_animation_tree_animation_finished"]

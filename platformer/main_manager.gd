@@ -12,7 +12,6 @@ func _ready() -> void:
 	player.position = level.get_node(^"PlayerInitial").position
 	player.hp = 6
 	player.max_hp = 6
-	player.physics_attack_damage = 20
 	player.health_changed.connect(player_health_changed)
 	player.player_died.connect(handle_player_died)
 	$"GameLevel".add_child(player)

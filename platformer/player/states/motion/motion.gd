@@ -7,6 +7,7 @@ const CROUCH_SPEED = 150.0
 @onready var animation_player: AnimationPlayer = owner.get_node(^"AnimationPlayer")
 @onready var animation_tree: AnimationTree = owner.get_node(^"AnimationTree")
 @onready var live_statemachine_playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/Live/playback"]
+@onready var attack_statemachine_playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/Live/AttackStateMachine/playback"]
 @onready var root_statemachine_playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
 var current_state_blend_position: String
 
