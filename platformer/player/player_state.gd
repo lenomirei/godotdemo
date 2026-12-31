@@ -25,6 +25,9 @@ const PLAYER_STATE: Dictionary[StringName, StringName] = {
 func get_on_floor() -> bool:
 	return owner.is_on_floor()
 
+func uses_gravity() -> bool:
+	return true
+
 func get_weapon_state() -> WeaponState:
 	return owner.weapon_state
 	

@@ -13,6 +13,7 @@ func enter() -> void:
 	live_statemachine_playback.travel("CrouchIdle")
 
 func update(_delta: float) -> void:
+	player_motor.apply_horizontal_drag(_delta)
 	var input_direction: Vector2 = get_input_direction()
 	if input_direction.x != 0:
 		finished.emit(PLAYER_STATE.CROUCHWALK)

@@ -10,7 +10,7 @@ func _ready() -> void:
 	var scene: PackedScene = load("res://player.tscn") as PackedScene
 	var player: Player = scene.instantiate() as Player
 	player.position = level.get_node(^"PlayerInitial").position
-	player.hp = 3
+	player.hp = 6
 	player.max_hp = 6
 	player.physics_attack_damage = 20
 	player.health_changed.connect(player_health_changed)

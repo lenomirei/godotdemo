@@ -5,6 +5,8 @@ class_name PlayerMotor
 @export var MOVE_SPEED: int = 300
 @export var CROUCHING_SPEED: int = 150
 @export var ROLLING_SPEED = 150
+@export var GROUND_FRICTION: float = 1800.0
+@export var AIR_DRAG: float = 600.0
 
 @onready var player: Player = get_parent() as Player
 
@@ -33,12 +35,24 @@ func move_horization(delta: float) -> void:
 	if direction.x:
 		update_look_direction(get_facing_left())
 		# Respond to horizontal movement both in the air and on the ground.
-		owner.velocity.x = direction.x * MOVE_SPEED
+		player.velocity.x = direction.x * MOVE_SPEED
 	else:
 		brake_horization(delta)
 
 func brake_horization(delta: float) -> void:
-	player.velocity.x = move_toward(owner.velocity.x, 0, owner.velocity.x)
+	apply_horizontal_drag(delta)
+
+func apply_horizontal_drag(delta: float) -> void:
+	if player.is_on_floor():
+		apply_ground_friction(delta)
+	else:
+		apply_air_drag(delta)
+
+func apply_ground_friction(delta: float) -> void:
+	player.velocity.x = move_toward(player.velocity.x, 0.0, GROUND_FRICTION * delta)
+
+func apply_air_drag(delta: float) -> void:
+	player.velocity.x = move_toward(player.velocity.x, 0.0, AIR_DRAG * delta)
 	
 func stop_horization() -> void:
 	player.velocity.x = 0
@@ -47,6 +61,6 @@ func jump(speed: float) -> void:
 	player.velocity.y = -speed
 
 func apply_gravity(delta: float, scale: int = -1.0) -> void:
-	if player.is_on_floor():
+	if player.is_on_floor() and player.velocity.y >= 0.0:
 		return
 	player.velocity += player.get_gravity() * delta

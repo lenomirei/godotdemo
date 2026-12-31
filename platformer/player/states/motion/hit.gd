@@ -16,4 +16,4 @@ func handle_input(_input_event: InputEvent) -> void:
 
 func _on_animation_finished(_anim_name: String) -> void:
 	if _anim_name.begins_with("hit"):
-		finished.emit(PLAYER_STATE.IDLE)
+		finished.emit(PLAYER_STATE.IDLE if get_on_floor() else PLAYER_STATE.FALL)

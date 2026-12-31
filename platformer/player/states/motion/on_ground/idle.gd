@@ -5,11 +5,11 @@ func _init() -> void :
 
 func enter() -> void:
 	print("idle!")
-	player_motor.stop_horization()
 	refresh_animation()
 	live_statemachine_playback.travel("Idle")
 
 func update(_delta: float) -> void:
+	player_motor.apply_horizontal_drag(_delta)
 	var input_direction: Vector2 = get_input_direction()
 	if input_direction.x != 0:
 		finished.emit(PLAYER_STATE.WALK)
